@@ -1,7 +1,3 @@
-import React from "react";
-import { useQuery } from "react-query";
-import "./App.css";
-import { getMatchByContentId } from "./libs/services";
 import {
   Background,
   Controls,
@@ -10,7 +6,11 @@ import {
   useNodesState,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { MatchDetail } from "./libs/interfaces";
+import CustomNode from "./CustomNode";
+
+const nodeTypes = {
+  custom: CustomNode,
+};
 
 function App() {
   // Assuming you have the MOCK_DATA (or replace with your actual data query)
@@ -165,6 +165,7 @@ function App() {
         id: `${node.id}`,
         data: { label: `${node.id}` },
         position: { x, y },
+        type: "custom",
         sourcePosition: side === "left" ? "right" : "left",
         targetPosition: side === "left" ? "left" : "right",
       });
@@ -172,6 +173,7 @@ function App() {
       if (node.red) {
         const redNodeId = `${node.id}-red`;
         nodes.push({
+          type: "custom",
           id: redNodeId,
           data: { label: `RED: ${node.red.team_name}` },
           position: { x: x - (side === "left" ? 250 : -250), y: y + 50 },
@@ -190,6 +192,7 @@ function App() {
       if (node.blue) {
         const blueNodeId = `${node.id}-blue`;
         nodes.push({
+          type: "custom",
           id: blueNodeId,
           data: { label: `BLUE: ${node.blue.team_name}` },
           position: { x: x - (side === "left" ? 250 : -250), y: y - 50 },
@@ -206,7 +209,7 @@ function App() {
       }
 
       if (node.childs && node.childs.length > 0) {
-        const childYSpacing = 175;
+        const childYSpacing = 250;
         const childX = x + (side === "left" ? -250 : 250);
         node.childs.forEach((child: any, index: number) => {
           const childY =
@@ -226,6 +229,7 @@ function App() {
 
     // Add the root node (id: 54) at the center (x: 0, y: 0)
     nodes.push({
+      type: "custom",
       id: `${mockData.id}`,
       data: { label: `Root: ${mockData.id}` },
       position: { x: 0, y: 0 }, // Centered position
@@ -253,25 +257,25 @@ function App() {
       traverseTree(leftChild, -200, 0, "left");
     }
 
-    // Add right child (id: 59)
-    const rightChild = mockData.childs[1];
-    if (rightChild) {
-      nodes.push({
-        id: `${rightChild.id}`,
-        data: { label: `Child Right: ${rightChild.id}` },
-        position: { x: 250, y: 0 }, // Right of root node
-        sourcePosition: "right",
-        targetPosition: "left",
-      });
-      edges.push({
-        id: `${mockData.id}-${rightChild.id}`,
-        source: `${rightChild.id}`,
-        target: `${mockData.id}`,
-        type: "smoothstep",
-      });
+    // // Add right child (id: 59)
+    // const rightChild = mockData.childs[1];
+    // if (rightChild) {
+    //   nodes.push({
+    //     id: `${rightChild.id}`,
+    //     data: { label: `Child Right: ${rightChild.id}` },
+    //     position: { x: 250, y: 0 }, // Right of root node
+    //     sourcePosition: "right",
+    //     targetPosition: "left",
+    //   });
+    //   edges.push({
+    //     id: `${mockData.id}-${rightChild.id}`,
+    //     source: `${rightChild.id}`,
+    //     target: `${mockData.id}`,
+    //     type: "smoothstep",
+    //   });
 
-      traverseTree(rightChild, 200, 0, "right");
-    }
+    //   traverseTree(rightChild, 200, 0, "right");
+    // }
 
     return { nodes, edges };
   }
@@ -289,6 +293,8 @@ function App() {
         edges={edges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
+        nodeTypes={nodeTypes}
+        fitView
       >
         <Background />
         <Controls />
