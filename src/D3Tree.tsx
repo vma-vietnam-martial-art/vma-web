@@ -1,25 +1,59 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import Tree from "react-d3-tree";
+import Tree, { TreeLinkDatum, TreeNodeDatum } from "react-d3-tree";
 import { useCenteredTree } from "./libs/useCenteredTree";
 
 const renderForeignObjectNode = ({
   nodeDatum,
   foreignObjectProps,
   treeSide,
-}: any) => {
+}: {
+  nodeDatum: TreeNodeDatum;
+  foreignObjectProps: any;
+  treeSide: string;
+}) => {
   const transform = `scaleX(${treeSide === "left" ? -1 : 1})`;
+  const backgroundColor = {
+    blue: "#7BBEF1",
+    red: "#F45E5C",
+  };
+
+  const borderColor = {
+    blue: "#7BBEF1",
+    red: "#F45E5C",
+  };
+
+  const textColor = {
+    blue: "#fff",
+    red: "#fff",
+  };
+
   return (
     <g>
       <foreignObject {...foreignObjectProps}>
-        <div className="bg-gray-200 rounded-xl">
+        <div
+          className="rounded-2xl"
+          style={{
+            backgroundColor: nodeDatum.attributes?.isBlue
+              ? backgroundColor.blue
+              : backgroundColor.red,
+            border: `1.5px solid ${
+              nodeDatum.attributes?.isBlue ? borderColor.blue : borderColor.red
+            }`,
+          }}
+        >
           <div
-            className="text-black text-xs font-semibold flex justify-between items-center p-2 rounded-t-lg"
+            className="text-xs font-semibold flex justify-center items-center px-2 pt-2 rounded-t-2xl"
             style={{
-              backgroundColor: "#D4D4D4",
+              color: nodeDatum.attributes?.isBlue
+                ? textColor.blue
+                : textColor.red,
+              backgroundColor: nodeDatum.attributes?.isBlue
+                ? backgroundColor.blue
+                : backgroundColor.red,
               transform,
             }}
           >
-            <div>Some text</div>
+            Trận đấu: {nodeDatum.attributes?.matchId}
           </div>
           <div
             className="p-2"
@@ -27,7 +61,14 @@ const renderForeignObjectNode = ({
               transform,
             }}
           >
-            <div className="text-xs font-semibold text-[#3E4650] text-center flex justify-between">
+            <div
+              className="text-xs font-semibold text-center flex justify-center"
+              style={{
+                color: nodeDatum.attributes?.isBlue
+                  ? textColor.blue
+                  : textColor.red,
+              }}
+            >
               {nodeDatum.name}
             </div>
           </div>
@@ -65,6 +106,12 @@ const D3Tree = ({ treeData, treeSide, width, containerClassName }: any) => {
         zoomable={false}
         translate={translate as any}
         pathFunc="step"
+        pathClassFunc={(link: TreeLinkDatum) => {
+          if (link.source.data.attributes?.matchId === 66) {
+            return ["path-link", "path-link-live"].join(" ");
+          }
+          return ["path-link"].join(" ");
+        }}
         separation={{ siblings: 0.8, nonSiblings: 1 }}
         orientation="horizontal"
         depthFactor={240}

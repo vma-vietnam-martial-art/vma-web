@@ -6,18 +6,16 @@ body {
   overflow: auto;
   font-family: sans-serif;
   box-sizing: border-box;
+  background-color: #F8FAFB;
 }
 
-.react-flow__node-selectorNode {
-  font-size: 12px;
-  background: #eee;
-  border: 1px solid #555;
-  border-radius: 5px;
-  text-align: center;
+.path-link {
+  stroke: #9e9e9e !important;
+  stroke-width: 1px;
 }
 
-.myLabelComponentInSvg {
-  height: 70px;
-  width: 180px;
-  margin: 10px;
+.path-link-live {
+  stroke-dasharray: 3;
+  stroke-width: 1.5px;
+  stroke: #7ed4ad !important;
 }

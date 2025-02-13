@@ -1,0 +1,178 @@
+{
+  "id": 62,
+  "match_status": "new",
+  "match_order": 11,
+  "level_order": 0,
+  "level": 1,
+  "parent_node": null,
+  "team_winner": null,
+  "position_blue": null,
+  "position_red": null,
+  "is_has_child": true,
+  "red": null,
+  "blue": null,
+  "childs": [
+    {
+      "id": 63,
+      "match_status": "new",
+      "match_order": 8,
+      "level_order": 1,
+      "level": 2,
+      "parent_node": 62,
+      "team_winner": null,
+      "position_blue": null,
+      "position_red": null,
+      "is_has_child": true,
+      "red": null,
+      "blue": null,
+      "childs": [
+        {
+          "id": 64,
+          "match_status": "new",
+          "match_order": 2,
+          "level_order": 1,
+          "level": 3,
+          "parent_node": 63,
+          "team_winner": null,
+          "position_blue": 1,
+          "position_red": null,
+          "is_has_child": true,
+          "red": null,
+          "blue": {
+            "id": 66,
+            "coach_member_id": 18,
+            "team_name": "Cái Răng",
+            "team_avatar": null,
+            "is_win": false
+          },
+          "childs": [
+            {
+              "id": 65,
+              "match_status": "new",
+              "match_order": 1,
+              "level_order": 2,
+              "level": 4,
+              "parent_node": 64,
+              "team_winner": null,
+              "position_blue": 2,
+              "position_red": 3,
+              "is_has_child": false,
+              "red": {
+                "id": 68,
+                "coach_member_id": 9,
+                "team_name": "Vĩnh Chánh 1",
+                "team_avatar": null,
+                "is_win": false
+              },
+              "blue": {
+                "id": 74,
+                "coach_member_id": 1,
+                "team_name": "An Bình",
+                "team_avatar": null,
+                "is_win": false
+              },
+              "childs": []
+            }
+          ]
+        },
+        {
+          "id": 66,
+          "match_status": "new",
+          "match_order": 3,
+          "level_order": 2,
+          "level": 3,
+          "parent_node": 63,
+          "team_winner": null,
+          "position_blue": 4,
+          "position_red": 5,
+          "is_has_child": false,
+          "red": {
+            "id": 72,
+            "coach_member_id": 20,
+            "team_name": "Định Mỹ",
+            "team_avatar": null,
+            "is_win": false
+          },
+          "blue": {
+            "id": 67,
+            "coach_member_id": 19,
+            "team_name": "Cái Răng",
+            "team_avatar": null,
+            "is_win": false
+          },
+          "childs": []
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "match_status": "new",
+      "match_order": 9,
+      "level_order": 2,
+      "level": 2,
+      "parent_node": 62,
+      "team_winner": null,
+      "position_blue": null,
+      "position_red": null,
+      "is_has_child": true,
+      "red": null,
+      "blue": null,
+      "childs": [
+        {
+          "id": 68,
+          "match_status": "new",
+          "match_order": 4,
+          "level_order": 1,
+          "level": 3,
+          "parent_node": 67,
+          "team_winner": null,
+          "position_blue": 6,
+          "position_red": 7,
+          "is_has_child": false,
+          "red": {
+            "id": 69,
+            "coach_member_id": 5,
+            "team_name": "Vĩnh Trạch",
+            "team_avatar": null,
+            "is_win": false
+          },
+          "blue": {
+            "id": 73,
+            "coach_member_id": 2,
+            "team_name": "Vọng Thê",
+            "team_avatar": null,
+            "is_win": false
+          },
+          "childs": []
+        },
+        {
+          "id": 69,
+          "match_status": "new",
+          "match_order": 5,
+          "level_order": 2,
+          "level": 3,
+          "parent_node": 67,
+          "team_winner": null,
+          "position_blue": 8,
+          "position_red": 9,
+          "is_has_child": false,
+          "red": {
+            "id": 70,
+            "coach_member_id": 4,
+            "team_name": "Tây Phú",
+            "team_avatar": null,
+            "is_win": false
+          },
+          "blue": {
+            "id": 71,
+            "coach_member_id": 3,
+            "team_name": "Vĩnh Khánh",
+            "team_avatar": null,
+            "is_win": false
+          },
+          "childs": []
+        }
+      ]
+    }
+  ]
+}
