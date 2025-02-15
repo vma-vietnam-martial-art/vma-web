@@ -29,7 +29,13 @@ const renderForeignObjectNode = ({
 
   return (
     <g>
-      <foreignObject {...foreignObjectProps}>
+      <foreignObject
+        {...foreignObjectProps}
+        style={{
+          transform,
+          transformOrigin: "center",
+        }}
+      >
         <div
           className="rounded-2xl"
           style={{
@@ -50,17 +56,11 @@ const renderForeignObjectNode = ({
               backgroundColor: nodeDatum.attributes?.isBlue
                 ? backgroundColor.blue
                 : backgroundColor.red,
-              transform,
             }}
           >
             Trận đấu: {nodeDatum.attributes?.matchId}
           </div>
-          <div
-            className="p-2"
-            style={{
-              transform,
-            }}
-          >
+          <div className="p-2">
             <div
               className="text-xs font-semibold text-center flex justify-center"
               style={{
@@ -101,6 +101,7 @@ const D3Tree = ({ treeData, treeSide, width, containerClassName }: any) => {
       ref={containerRef as any}
     >
       <Tree
+        svgClassName="custom-svg"
         data={treeData}
         draggable={false}
         zoomable={false}

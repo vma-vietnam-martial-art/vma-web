@@ -6,7 +6,7 @@ body {
   overflow: auto;
   font-family: sans-serif;
   box-sizing: border-box;
-  background-color: #F8FAFB;
+  background-color: #f8fafb;
 }
 
 .path-link {
@@ -18,4 +18,8 @@ body {
   stroke-dasharray: 3;
   stroke-width: 1.5px;
   stroke: #7ed4ad !important;
+}
+
+.custom-svg {
+  pointer-events: none;
 }

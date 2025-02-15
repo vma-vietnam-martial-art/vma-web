@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useRef } from "react";
 import D3Tree from "../D3Tree";
+import matches from "../demo-match.json";
 
 type Team = {
   id: number;
@@ -289,8 +291,10 @@ const TournamentBrackets = () => {
 
   return (
     <div
-      className="flex justify-center items-center h-screen"
-      style={{ width: leftTreeWidth + rightTreeWidth }}
+      className="flex justify-center items-center relative"
+      style={{
+        width: leftTreeWidth + rightTreeWidth,
+      }}
     >
       <D3Tree treeData={leftChilds} treeSide="left" width={leftTreeWidth} />
       <div>
