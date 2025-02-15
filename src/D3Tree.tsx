@@ -80,7 +80,7 @@ const D3Tree = ({
                   : backgroundColor.red,
               }}
             >
-              Trận đấu: {nodeDatum.attributes?.matchId}
+              Trận đấu: {nodeDatum.attributes?.matchOrder}
             </div>
             <div className="p-2">
               <div

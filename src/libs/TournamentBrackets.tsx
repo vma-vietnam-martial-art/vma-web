@@ -1,10 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import { Drawer } from "vaul";
-import D3Tree from "../D3Tree";
-import { getMatchByContentId, getMatchDetail } from "./services";
 import { useQuery } from "react-query";
+import D3Tree from "../D3Tree";
 import MatchDetails from "./MatchDetails";
+import { getMatchByContentId } from "./services";
 
 type Team = {
   id: number;
@@ -37,6 +36,7 @@ export type TreeNode = {
     isBlue?: boolean;
     isRed?: boolean;
     matchId?: number;
+    matchOrder?: number;
   };
   children: TreeNode[];
 };
@@ -77,13 +77,19 @@ const processMatchData = (
       isBlue,
       isRed,
       matchId: data.id,
+      matchOrder: data.match_order,
     },
   };
 
   if (data.blue) {
     node.children.push({
       name: `Đội ${data.blue.team_name}`,
-      attributes: { isWin: data.blue.is_win, isBlue: true, matchId: data.id },
+      attributes: {
+        isWin: data.blue.is_win,
+        isBlue: true,
+        matchId: data.id,
+        matchOrder: data.match_order,
+      },
       children: [],
     });
   } else if (data.is_has_child && data.childs.length > 0) {
@@ -93,7 +99,12 @@ const processMatchData = (
   if (data.red) {
     node.children.push({
       name: `Đội ${data.red.team_name}`,
-      attributes: { isWin: data.red.is_win, isRed: true, matchId: data.id },
+      attributes: {
+        isWin: data.red.is_win,
+        isRed: true,
+        matchId: data.id,
+        matchOrder: data.match_order,
+      },
       children: [],
     });
   } else if (data.is_has_child && data.childs.length > 1) {
@@ -179,7 +190,7 @@ const TournamentBrackets = () => {
         />
         <div>
           <div className="text-[#fff] font-semibold text-xs w-[200px] h-[80px] bg-[#FDBD6C] text-center p-4 rounded-2xl flex flex-col justify-center items-center">
-            <div>Trận đấu: 62</div>
+            <div>Trận đấu: {d?.match_order}</div>
             <div>Chung Kết</div>
           </div>
         </div>
