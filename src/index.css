@@ -23,3 +23,7 @@ body {
 .custom-svg {
   pointer-events: none;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

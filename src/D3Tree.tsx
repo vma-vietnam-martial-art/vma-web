@@ -2,82 +2,6 @@
 import Tree, { TreeLinkDatum, TreeNodeDatum } from "react-d3-tree";
 import { useCenteredTree } from "./libs/useCenteredTree";
 
-const renderForeignObjectNode = ({
-  nodeDatum,
-  foreignObjectProps,
-  treeSide,
-}: {
-  nodeDatum: TreeNodeDatum;
-  foreignObjectProps: any;
-  treeSide: string;
-}) => {
-  const transform = `scaleX(${treeSide === "left" ? -1 : 1})`;
-  const backgroundColor = {
-    blue: "#7BBEF1",
-    red: "#F45E5C",
-  };
-
-  const borderColor = {
-    blue: "#7BBEF1",
-    red: "#F45E5C",
-  };
-
-  const textColor = {
-    blue: "#fff",
-    red: "#fff",
-  };
-
-  return (
-    <g>
-      <foreignObject
-        {...foreignObjectProps}
-        style={{
-          transform,
-          transformOrigin: "center",
-        }}
-      >
-        <div
-          className="rounded-2xl"
-          style={{
-            backgroundColor: nodeDatum.attributes?.isBlue
-              ? backgroundColor.blue
-              : backgroundColor.red,
-            border: `1.5px solid ${
-              nodeDatum.attributes?.isBlue ? borderColor.blue : borderColor.red
-            }`,
-          }}
-        >
-          <div
-            className="text-xs font-semibold flex justify-center items-center px-2 pt-2 rounded-t-2xl"
-            style={{
-              color: nodeDatum.attributes?.isBlue
-                ? textColor.blue
-                : textColor.red,
-              backgroundColor: nodeDatum.attributes?.isBlue
-                ? backgroundColor.blue
-                : backgroundColor.red,
-            }}
-          >
-            Trận đấu: {nodeDatum.attributes?.matchId}
-          </div>
-          <div className="p-2">
-            <div
-              className="text-xs font-semibold text-center flex justify-center"
-              style={{
-                color: nodeDatum.attributes?.isBlue
-                  ? textColor.blue
-                  : textColor.red,
-              }}
-            >
-              {nodeDatum.name}
-            </div>
-          </div>
-        </div>
-      </foreignObject>
-    </g>
-  );
-};
-
 const nodeSize = { x: 150, y: 150 };
 const foreignObjectProps = {
   width: nodeSize.x,
@@ -86,9 +10,95 @@ const foreignObjectProps = {
   y: -nodeSize.y / 5,
 };
 
-const D3Tree = ({ treeData, treeSide, width, containerClassName }: any) => {
+const D3Tree = ({
+  treeData,
+  treeSide,
+  width,
+  containerClassName,
+  onNodeClick,
+}: any) => {
   const [translate, containerRef] = useCenteredTree();
   const transform = `scaleX(${treeSide === "left" ? -1 : 1})`;
+
+  const renderForeignObjectNode = ({
+    nodeDatum,
+    foreignObjectProps,
+    treeSide,
+  }: {
+    nodeDatum: TreeNodeDatum;
+    foreignObjectProps: any;
+    treeSide: string;
+  }) => {
+    const transform = `scaleX(${treeSide === "left" ? -1 : 1})`;
+    const backgroundColor = {
+      blue: "#7BBEF1",
+      red: "#F45E5C",
+    };
+
+    const borderColor = {
+      blue: "#7BBEF1",
+      red: "#F45E5C",
+    };
+
+    const textColor = {
+      blue: "#fff",
+      red: "#fff",
+    };
+
+    return (
+      <g>
+        <foreignObject
+          {...foreignObjectProps}
+          style={{
+            transform,
+            transformOrigin: "center",
+          }}
+        >
+          <div
+            className="rounded-2xl"
+            style={{
+              pointerEvents: "auto",
+              backgroundColor: nodeDatum.attributes?.isBlue
+                ? backgroundColor.blue
+                : backgroundColor.red,
+              border: `1.5px solid ${
+                nodeDatum.attributes?.isBlue
+                  ? borderColor.blue
+                  : borderColor.red
+              }`,
+            }}
+            onClick={() => onNodeClick(nodeDatum)}
+          >
+            <div
+              className="text-xs font-semibold flex justify-center items-center px-2 pt-2 rounded-t-2xl"
+              style={{
+                color: nodeDatum.attributes?.isBlue
+                  ? textColor.blue
+                  : textColor.red,
+                backgroundColor: nodeDatum.attributes?.isBlue
+                  ? backgroundColor.blue
+                  : backgroundColor.red,
+              }}
+            >
+              Trận đấu: {nodeDatum.attributes?.matchId}
+            </div>
+            <div className="p-2">
+              <div
+                className="text-xs font-semibold text-center flex justify-center"
+                style={{
+                  color: nodeDatum.attributes?.isBlue
+                    ? textColor.blue
+                    : textColor.red,
+                }}
+              >
+                {nodeDatum.name}
+              </div>
+            </div>
+          </div>
+        </foreignObject>
+      </g>
+    );
+  };
 
   return (
     <div
