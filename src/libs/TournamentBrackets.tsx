@@ -44,7 +44,7 @@ export type TreeNode = {
 const calculateTreeWidth = (
   treeData: TreeNode,
   nodeWidth = 320,
-  nodeSpacing = 60
+  nodeSpacing = 60,
 ) => {
   const getMaxWidth = (node: any) => {
     if (!node?.children || node?.children.length === 0) {
@@ -53,7 +53,7 @@ const calculateTreeWidth = (
 
     return node?.children.reduce(
       (sum: any, child: any) => sum + getMaxWidth(child),
-      0
+      0,
     );
   };
 
@@ -67,7 +67,7 @@ const calculateTreeWidth = (
 const processMatchData = (
   data: MatchNode,
   isBlue?: boolean,
-  isRed?: boolean
+  isRed?: boolean,
 ): TreeNode => {
   if (!data) return { name: "", children: [] };
   const node: TreeNode = {
@@ -92,7 +92,7 @@ const processMatchData = (
       },
       children: [],
     });
-  } else if (data.is_has_child && data.childs.length > 0) {
+  } else if (data.is_has_child && data.childs && data.childs.length > 0) {
     node.children.push(processMatchData(data.childs[0], true));
   }
 
@@ -107,9 +107,9 @@ const processMatchData = (
       },
       children: [],
     });
-  } else if (data.is_has_child && data.childs.length > 1) {
+  } else if (data.is_has_child && data.childs && data.childs.length > 1) {
     node.children.push(processMatchData(data.childs[1], false, true));
-  } else {
+  } else if (data.childs && data.childs.length > 0) {
     node.children.push(processMatchData(data.childs[0], false, true));
   }
 
@@ -123,7 +123,7 @@ const TournamentBrackets = () => {
   const examId = params.get("exam_id") || "";
   const contentId = params.get("content_id") || "";
   const [selectedMatch, setSelectedMatch] = React.useState<TreeNode | null>(
-    null
+    null,
   );
 
   const { data, isLoading } = useQuery<any>(
@@ -133,7 +133,7 @@ const TournamentBrackets = () => {
     },
     {
       enabled: !!token,
-    }
+    },
   );
 
   if (isLoading) {
@@ -163,9 +163,34 @@ const TournamentBrackets = () => {
     );
   }
 
-  const d = data[0];
-  const leftData = d.childs?.[0];
-  const rightData = d.childs?.[1];
+  const d = Array.isArray(data) ? data[0] : data;
+
+  if (!d) {
+    return (
+      <div className="w-full h-screen flex flex-col justify-center items-center text-gray-500 bg-[#f8fafb]">
+        <svg
+          className="size-16 text-gray-300 mb-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.5}
+            d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <span className="text-lg font-medium">Không tìm thấy thông tin giải đấu</span>
+        <p className="text-sm text-gray-400 mt-1">
+          Vui lòng kiểm tra lại tham số đường dẫn (token, exam_id, content_id).
+        </p>
+      </div>
+    );
+  }
+
+  const leftData = d?.childs?.[0];
+  const rightData = d?.childs?.[1];
   const leftChilds = processMatchData(leftData, true);
   const rightChilds = processMatchData(rightData, false);
   const leftTreeWidth = calculateTreeWidth(leftChilds);
