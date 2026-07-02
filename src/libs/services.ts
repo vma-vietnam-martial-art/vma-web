@@ -1,4 +1,12 @@
 import client from "./client";
+import type {
+  MatchDetail,
+  MatchNode,
+  MatchResult,
+  SparringContentDetail,
+} from "./interfaces";
+
+const pickDetails = <T>(value: unknown): T | null => (value as T | null) ?? null;
 
 const getMatchByContentId = async (
   exam_nanoid: string,
@@ -13,7 +21,7 @@ const getMatchByContentId = async (
       },
     }
   );
-  return res.data.details;
+  return (res.data.details || []) as MatchNode[];
 };
 
 const getMatchDetail = async (
@@ -30,7 +38,39 @@ const getMatchDetail = async (
       },
     }
   );
-  return res.data.details;
+  return pickDetails<MatchDetail>(res.data.details);
 };
 
-export { getMatchByContentId, getMatchDetail };
+const getMatchResults = async (
+  exam_nanoid: string,
+  sparring_content_id: string,
+  token: string
+) => {
+  const res = await client.get(
+    `/exam/${exam_nanoid}/exam-sparring-content/${sparring_content_id}/matchs/results/`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+  return (res.data.details || []) as MatchResult[];
+};
+
+const getSparringContentDetail = async (
+  exam_nanoid: string,
+  sparring_content_id: string,
+  token: string,
+) => {
+  const res = await client.get(
+    `/exam/${exam_nanoid}/exam-sparring-content/${sparring_content_id}/`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    },
+  );
+  return pickDetails<SparringContentDetail>(res.data.details);
+};
+
+export { getMatchByContentId, getMatchDetail, getMatchResults, getSparringContentDetail };
